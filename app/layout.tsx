@@ -1,9 +1,5 @@
-import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -29,6 +25,23 @@ export const metadata: Metadata = {
   title: "Yuletide Atelier — Zero-Storage Secret Santa Mailer",
   description:
     "Draw unbiased Secret Santa pairings in ephemeral memory and dispatch sealed individual gift assignments directly via Gmail SMTP with pre- and post-send uniqueness audits.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
+  appleWebApp: {
+    title: "Secret Santa",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#06120d",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

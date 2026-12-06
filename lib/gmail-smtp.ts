@@ -42,7 +42,9 @@ export function resolveSmtpCredentials(input?: {
   }
 
   if (formUser && !formPass) {
-    throw new Error("Enter your 16-character Google App Password for the specified Gmail address.");
+    throw new Error(
+      "Enter your 16-character Google App Password for the specified Gmail address."
+    );
   }
   if (!formUser && formPass) {
     throw new Error("Enter the Gmail address matching your Google App Password.");
@@ -85,7 +87,10 @@ export function formatSmtpError(err: unknown): string {
   ) {
     return "Gmail rejected the login. Make sure 2-Step Verification is enabled and you are using a 16-character Google App Password (not your regular Gmail password).";
   }
-  if (message.toLowerCase().includes("econnrefused") || message.toLowerCase().includes("etimedout")) {
+  if (
+    message.toLowerCase().includes("econnrefused") ||
+    message.toLowerCase().includes("etimedout")
+  ) {
     return "Could not reach smtp.gmail.com on port 465. Check your network or firewall settings.";
   }
   return message;

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+build/
+package-lock.json
+tsconfig.tsbuildinfo
+next-env.d.ts
+AGENTS.md
+.env*
+!.env.example

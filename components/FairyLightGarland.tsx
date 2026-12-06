@@ -1,26 +1,128 @@
 "use client";
 
 const DESKTOP_BULBS = [
-  { cx: 56, cy: 25, color: "#f6c96c", glow: "rgba(246,201,108,0.58)", anim: "animate-bulb-1" },
-  { cx: 148, cy: 36, color: "#d6454e", glow: "rgba(214,69,78,0.52)", anim: "animate-bulb-2" },
-  { cx: 244, cy: 29, color: "#f9dfa0", glow: "rgba(249,223,160,0.58)", anim: "animate-bulb-3" },
-  { cx: 342, cy: 38, color: "#58c48d", glow: "rgba(88,196,141,0.48)", anim: "animate-bulb-1" },
-  { cx: 440, cy: 28, color: "#f6c96c", glow: "rgba(246,201,108,0.58)", anim: "animate-bulb-2" },
-  { cx: 538, cy: 37, color: "#d6454e", glow: "rgba(214,69,78,0.52)", anim: "animate-bulb-3" },
-  { cx: 636, cy: 26, color: "#f9dfa0", glow: "rgba(249,223,160,0.58)", anim: "animate-bulb-1" },
-  { cx: 734, cy: 38, color: "#f6c96c", glow: "rgba(246,201,108,0.58)", anim: "animate-bulb-2" },
-  { cx: 832, cy: 29, color: "#58c48d", glow: "rgba(88,196,141,0.48)", anim: "animate-bulb-3" },
-  { cx: 930, cy: 37, color: "#d6454e", glow: "rgba(214,69,78,0.52)", anim: "animate-bulb-1" },
-  { cx: 1028, cy: 27, color: "#f9dfa0", glow: "rgba(249,223,160,0.58)", anim: "animate-bulb-2" },
-  { cx: 1126, cy: 36, color: "#f6c96c", glow: "rgba(246,201,108,0.58)", anim: "animate-bulb-3" },
+  {
+    cx: 56,
+    cy: 25,
+    color: "#f6c96c",
+    glow: "rgba(246,201,108,0.58)",
+    anim: "animate-bulb-1",
+  },
+  {
+    cx: 148,
+    cy: 36,
+    color: "#d6454e",
+    glow: "rgba(214,69,78,0.52)",
+    anim: "animate-bulb-2",
+  },
+  {
+    cx: 244,
+    cy: 29,
+    color: "#f9dfa0",
+    glow: "rgba(249,223,160,0.58)",
+    anim: "animate-bulb-3",
+  },
+  {
+    cx: 342,
+    cy: 38,
+    color: "#58c48d",
+    glow: "rgba(88,196,141,0.48)",
+    anim: "animate-bulb-1",
+  },
+  {
+    cx: 440,
+    cy: 28,
+    color: "#f6c96c",
+    glow: "rgba(246,201,108,0.58)",
+    anim: "animate-bulb-2",
+  },
+  {
+    cx: 538,
+    cy: 37,
+    color: "#d6454e",
+    glow: "rgba(214,69,78,0.52)",
+    anim: "animate-bulb-3",
+  },
+  {
+    cx: 636,
+    cy: 26,
+    color: "#f9dfa0",
+    glow: "rgba(249,223,160,0.58)",
+    anim: "animate-bulb-1",
+  },
+  {
+    cx: 734,
+    cy: 38,
+    color: "#f6c96c",
+    glow: "rgba(246,201,108,0.58)",
+    anim: "animate-bulb-2",
+  },
+  {
+    cx: 832,
+    cy: 29,
+    color: "#58c48d",
+    glow: "rgba(88,196,141,0.48)",
+    anim: "animate-bulb-3",
+  },
+  {
+    cx: 930,
+    cy: 37,
+    color: "#d6454e",
+    glow: "rgba(214,69,78,0.52)",
+    anim: "animate-bulb-1",
+  },
+  {
+    cx: 1028,
+    cy: 27,
+    color: "#f9dfa0",
+    glow: "rgba(249,223,160,0.58)",
+    anim: "animate-bulb-2",
+  },
+  {
+    cx: 1126,
+    cy: 36,
+    color: "#f6c96c",
+    glow: "rgba(246,201,108,0.58)",
+    anim: "animate-bulb-3",
+  },
 ];
 
 const MOBILE_BULBS = [
-  { cx: 48, cy: 26, color: "#f6c96c", glow: "rgba(246,201,108,0.58)", anim: "animate-bulb-1" },
-  { cx: 120, cy: 34, color: "#d6454e", glow: "rgba(214,69,78,0.52)", anim: "animate-bulb-2" },
-  { cx: 196, cy: 25, color: "#f9dfa0", glow: "rgba(249,223,160,0.58)", anim: "animate-bulb-3" },
-  { cx: 272, cy: 35, color: "#58c48d", glow: "rgba(88,196,141,0.48)", anim: "animate-bulb-1" },
-  { cx: 348, cy: 27, color: "#f6c96c", glow: "rgba(246,201,108,0.58)", anim: "animate-bulb-2" },
+  {
+    cx: 48,
+    cy: 26,
+    color: "#f6c96c",
+    glow: "rgba(246,201,108,0.58)",
+    anim: "animate-bulb-1",
+  },
+  {
+    cx: 120,
+    cy: 34,
+    color: "#d6454e",
+    glow: "rgba(214,69,78,0.52)",
+    anim: "animate-bulb-2",
+  },
+  {
+    cx: 196,
+    cy: 25,
+    color: "#f9dfa0",
+    glow: "rgba(249,223,160,0.58)",
+    anim: "animate-bulb-3",
+  },
+  {
+    cx: 272,
+    cy: 35,
+    color: "#58c48d",
+    glow: "rgba(88,196,141,0.48)",
+    anim: "animate-bulb-1",
+  },
+  {
+    cx: 348,
+    cy: 27,
+    color: "#f6c96c",
+    glow: "rgba(246,201,108,0.58)",
+    anim: "animate-bulb-2",
+  },
 ];
 
 export function FairyLightGarland() {
@@ -68,7 +170,10 @@ export function FairyLightGarland() {
                 r="14"
                 fill={bulb.glow}
                 className={bulb.anim}
-                style={{ filter: "blur(6px)", transformOrigin: `${bulb.cx}px ${bulb.cy + 2}px` }}
+                style={{
+                  filter: "blur(6px)",
+                  transformOrigin: `${bulb.cx}px ${bulb.cy + 2}px`,
+                }}
               />
               <ellipse
                 cx={bulb.cx}
@@ -123,7 +228,10 @@ export function FairyLightGarland() {
                 r="14"
                 fill={bulb.glow}
                 className={bulb.anim}
-                style={{ filter: "blur(6px)", transformOrigin: `${bulb.cx}px ${bulb.cy + 2}px` }}
+                style={{
+                  filter: "blur(6px)",
+                  transformOrigin: `${bulb.cx}px ${bulb.cy + 2}px`,
+                }}
               />
               <ellipse
                 cx={bulb.cx}

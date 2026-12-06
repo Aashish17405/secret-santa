@@ -155,10 +155,7 @@ export function SecretSantaAtelier() {
     };
   }, []);
 
-  const validation = useMemo(
-    () => validateParticipants(participants),
-    [participants]
-  );
+  const validation = useMemo(() => validateParticipants(participants), [participants]);
 
   const passedCheckCount = useMemo(() => {
     const c = validation.checks;
@@ -210,18 +207,11 @@ export function SecretSantaAtelier() {
   };
 
   const handleAddBlankRow = () => {
-    setParticipants((prev) => [
-      ...prev,
-      { id: generateNextId(), name: "", email: "" },
-    ]);
+    setParticipants((prev) => [...prev, { id: generateNextId(), name: "", email: "" }]);
     setDispatchResult(null);
   };
 
-  const handleUpdateRow = (
-    id: string,
-    field: "name" | "email",
-    value: string
-  ) => {
+  const handleUpdateRow = (id: string, field: "name" | "email", value: string) => {
     setParticipants((prev) =>
       prev.map((row) => (row.id === id ? { ...row, [field]: value } : row))
     );
@@ -339,7 +329,8 @@ export function SecretSantaAtelier() {
     } catch {
       setDispatchResult({
         ok: false,
-        error: "Failed to reach the dispatch endpoint. Check if the app server is running.",
+        error:
+          "Failed to reach the dispatch endpoint. Check if the app server is running.",
       });
     } finally {
       window.clearTimeout(stageTimer);
@@ -376,14 +367,12 @@ export function SecretSantaAtelier() {
             </div>
             <h1 className="font-display text-[2.35rem] font-semibold leading-[1.06] tracking-tight text-ivory sm:text-5xl lg:text-[3.5rem] lg:leading-[1.03]">
               Secret Santa{" "}
-              <span className="italic font-medium text-gold-bright">
-                Sealed Dispatch
-              </span>
+              <span className="italic font-medium text-gold-bright">Sealed Dispatch</span>
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-parchment sm:text-base">
               Enter your gift circle below. Pairings are drawn in volatile memory with
-              mathematical inclusion &amp; uniqueness checks, emailed individually via your
-              Gmail SMTP, and wiped immediately—never stored anywhere.
+              mathematical inclusion &amp; uniqueness checks, emailed individually via
+              your Gmail SMTP, and wiped immediately—never stored anywhere.
             </p>
           </div>
 
@@ -509,7 +498,9 @@ export function SecretSantaAtelier() {
                     rows={4}
                     value={bulkText}
                     onChange={(e) => setBulkText(e.target.value)}
-                    placeholder={"Maya Lin, maya@gmail.com\nLiam Patel, liam@gmail.com\nSofia Rossi, sofia@gmail.com"}
+                    placeholder={
+                      "Maya Lin, maya@gmail.com\nLiam Patel, liam@gmail.com\nSofia Rossi, sofia@gmail.com"
+                    }
                     className="w-full rounded-lg border border-gold/20 bg-pine-surface p-3 font-mono text-base text-ivory placeholder:text-sage/55 focus:border-gold focus:outline-none sm:text-xs"
                   />
                   <div className="mt-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -772,7 +763,9 @@ export function SecretSantaAtelier() {
                   label="Every participant has a valid email address"
                 />
                 <AuditCheckRow
-                  ok={validation.checks.allEmailsUnique && validation.participantCount > 0}
+                  ok={
+                    validation.checks.allEmailsUnique && validation.participantCount > 0
+                  }
                   label="Zero duplicate emails (nobody tagged twice)"
                 />
                 <AuditCheckRow
@@ -821,7 +814,9 @@ export function SecretSantaAtelier() {
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-glow" />
                   <span>
                     Server <code className="font-mono">.env</code> configured (
-                    <span className="font-mono text-gold-bright">{envSmtp.maskedEmail}</span>
+                    <span className="font-mono text-gold-bright">
+                      {envSmtp.maskedEmail}
+                    </span>
                     ). Enter below only to override.
                   </span>
                 </div>
@@ -837,8 +832,9 @@ export function SecretSantaAtelier() {
                       Enable <strong>2-Step Verification</strong> on your Google Account.
                     </li>
                     <li>
-                      Visit <strong>myaccount.google.com/apppasswords</strong> and generate a
-                      new 16-character App Password (e.g. &ldquo;Secret Santa&rdquo;).
+                      Visit <strong>myaccount.google.com/apppasswords</strong> and
+                      generate a new 16-character App Password (e.g. &ldquo;Secret
+                      Santa&rdquo;).
                     </li>
                     <li>
                       Paste the 16 characters below or add them to your{" "}
@@ -898,7 +894,9 @@ export function SecretSantaAtelier() {
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      aria-label={showPassword ? "Hide App Password" : "Show App Password"}
+                      aria-label={
+                        showPassword ? "Hide App Password" : "Show App Password"
+                      }
                       className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-sage hover:text-ivory"
                     >
                       {showPassword ? (

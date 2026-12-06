@@ -118,7 +118,8 @@ export function validateParticipants(
       for (const id of ids) {
         rowErrors[id] = {
           ...rowErrors[id],
-          nameError: "Duplicate name — add a surname or initial so gift tags stay unambiguous.",
+          nameError:
+            "Duplicate name — add a surname or initial so gift tags stay unambiguous.",
         };
       }
     }
@@ -134,11 +135,15 @@ export function validateParticipants(
   }
 
   if (!allEmailsUnique) {
-    globalErrors.push("Duplicate email addresses detected — one person cannot be entered twice.");
+    globalErrors.push(
+      "Duplicate email addresses detected — one person cannot be entered twice."
+    );
   }
 
   if (!allNamesUnique) {
-    globalErrors.push("Duplicate participant names detected — differentiate matching names.");
+    globalErrors.push(
+      "Duplicate participant names detected — differentiate matching names."
+    );
   }
 
   const checks: ValidationChecks = {
@@ -170,7 +175,9 @@ export function validateParticipants(
  * Parses pasted lines like "Clara Oswald, clara@gmail.com" or "Clara <clara@gmail.com>"
  * into participant drafts for quick roster import.
  */
-export function parseBulkParticipants(rawText: string): Array<{ name: string; email: string }> {
+export function parseBulkParticipants(
+  rawText: string
+): Array<{ name: string; email: string }> {
   const lines = rawText
     .split(/\r?\n/)
     .map((line) => line.trim())

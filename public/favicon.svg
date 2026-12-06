@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="pineBg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#143627" />
+      <stop offset="100%" stop-color="#06120d" />
+    </radialGradient>
+    <radialGradient id="crimsonSeal" cx="34%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#d2313d" />
+      <stop offset="58%" stop-color="#9e1b24" />
+      <stop offset="100%" stop-color="#6b0f15" />
+    </radialGradient>
+  </defs>
+
+  <!-- Midnight Pine Badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#pineBg)" />
+  <rect
+    x="26"
+    y="26"
+    width="460"
+    height="460"
+    rx="102"
+    stroke="#d4af6a"
+    stroke-width="10"
+    stroke-opacity="0.82"
+  />
+
+  <!-- Crimson Wax Seal -->
+  <circle cx="256" cy="256" r="154" fill="url(#crimsonSeal)" />
+  <circle
+    cx="256"
+    cy="256"
+    r="134"
+    stroke="#efd093"
+    stroke-width="6"
+    stroke-dasharray="14 10"
+    stroke-opacity="0.85"
+  />
+
+  <!-- Yuletide Six-Point Star Crest -->
+  <g stroke="#f8f2e6" stroke-width="22" stroke-linecap="round">
+    <line x1="256" y1="156" x2="256" y2="356" />
+    <line x1="169" y1="206" x2="343" y2="306" />
+    <line x1="343" y1="206" x2="169" y2="306" />
+  </g>
+  <circle cx="256" cy="256" r="24" fill="#efd093" />
+</svg>

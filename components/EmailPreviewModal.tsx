@@ -106,7 +106,8 @@ export function EmailPreviewModal({
               <div className="space-y-1.5 rounded-r-md border-l-2 border-gold bg-white/[0.03] px-3.5 py-2.5 text-xs">
                 {budgetNote.trim() && (
                   <p>
-                    <strong className="text-gold">Gift Budget:</strong> {budgetNote.trim()}
+                    <strong className="text-gold">Gift Budget:</strong>{" "}
+                    {budgetNote.trim()}
                   </p>
                 )}
                 {personalNote.trim() && (
@@ -121,8 +122,8 @@ export function EmailPreviewModal({
             <p className="flex items-start gap-2 text-xs text-sage">
               <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/80" />
               <span>
-                Zero-storage guarantee: pairings are drawn in ephemeral memory and discarded
-                immediately after sending.
+                Zero-storage guarantee: pairings are drawn in ephemeral memory and
+                discarded immediately after sending.
               </span>
             </p>
           </div>

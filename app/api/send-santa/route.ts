@@ -63,7 +63,8 @@ export async function POST(request: Request) {
       return Response.json(
         {
           ok: false,
-          error: rosterValidation.globalErrors[0] ?? "Participant list failed validation.",
+          error:
+            rosterValidation.globalErrors[0] ?? "Participant list failed validation.",
           validation: rosterValidation,
         },
         { status: 400, headers: { "Cache-Control": "no-store, max-age=0" } }
@@ -124,7 +125,8 @@ export async function POST(request: Request) {
           String(entry).toLowerCase()
         );
         const wasAccepted =
-          acceptedList.length === 0 || acceptedList.includes(pair.giver.email.toLowerCase());
+          acceptedList.length === 0 ||
+          acceptedList.includes(pair.giver.email.toLowerCase());
 
         attempts.push({
           giverId: pair.giver.id,
@@ -133,7 +135,9 @@ export async function POST(request: Request) {
           receiverEmail: pair.receiver.email,
           sent: wasAccepted,
           messageId: info.messageId,
-          error: wasAccepted ? undefined : "Recipient address was rejected by Gmail SMTP.",
+          error: wasAccepted
+            ? undefined
+            : "Recipient address was rejected by Gmail SMTP.",
         });
       } catch (sendErr) {
         attempts.push({

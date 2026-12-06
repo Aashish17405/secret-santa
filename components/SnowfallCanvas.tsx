@@ -54,12 +54,27 @@ export function SnowfallCanvas() {
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: depth === 1 ? 1.1 + Math.random() * 0.9 : depth === 2 ? 1.8 + Math.random() * 1.2 : 2.6 + Math.random() * 1.6,
-        speedY: depth === 1 ? 0.25 + Math.random() * 0.25 : depth === 2 ? 0.45 + Math.random() * 0.35 : 0.75 + Math.random() * 0.5,
+        radius:
+          depth === 1
+            ? 1.1 + Math.random() * 0.9
+            : depth === 2
+              ? 1.8 + Math.random() * 1.2
+              : 2.6 + Math.random() * 1.6,
+        speedY:
+          depth === 1
+            ? 0.25 + Math.random() * 0.25
+            : depth === 2
+              ? 0.45 + Math.random() * 0.35
+              : 0.75 + Math.random() * 0.5,
         driftAmplitude: 0.2 + Math.random() * 0.45,
         driftPhase: Math.random() * Math.PI * 2,
         driftSpeed: 0.006 + Math.random() * 0.01,
-        opacity: depth === 1 ? 0.22 + Math.random() * 0.18 : depth === 2 ? 0.35 + Math.random() * 0.25 : 0.48 + Math.random() * 0.28,
+        opacity:
+          depth === 1
+            ? 0.22 + Math.random() * 0.18
+            : depth === 2
+              ? 0.35 + Math.random() * 0.25
+              : 0.48 + Math.random() * 0.28,
         depth,
         warmTint: idx % 7 === 0,
       };

@@ -278,13 +278,17 @@ export function auditDispatchAfterSend(
     issues.push("A gift recipient was included in more than one email.");
   }
   if (emailsFailed > 0) {
-    issues.push(`${emailsFailed} email${emailsFailed === 1 ? "" : "s"} failed SMTP delivery.`);
+    issues.push(
+      `${emailsFailed} email${emailsFailed === 1 ? "" : "s"} failed SMTP delivery.`
+    );
   }
   if (!everyParticipantEmailedOnce) {
     issues.push("Not every participant received their assignment email.");
   }
   if (!everyParticipantTaggedAsReceiverOnce) {
-    issues.push("Not every participant was uniquely tagged in a successfully sent email.");
+    issues.push(
+      "Not every participant was uniquely tagged in a successfully sent email."
+    );
   }
 
   const statuses: SanitizedDispatchStatus[] = attempts.map((attempt) => ({
